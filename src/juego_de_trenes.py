@@ -1,10 +1,51 @@
+# Juego de trenes
 import random
+def bienv():
+    print("Bienvenido al JUEGO DE TRNES")
+    print("REGLAS")
+    print("1. Cambiar primera carta (izquierda) por una nueva al azar")
+    print("2. Cambiar carta de la mitad por una nueva al azar")
+    print("3. Cambiar última carta (derecha) por una nueva al azar")
+    print("4. Asegurar una carta")
 def dado():
-    """asigna un valor al azar entre 1 a 5
-    (None)->int
+    """ Entrega un numero al azar de 1 a 6
+    (None) -> int
     """
-    r=random.randint(1,5)
+    r = random.randint(1,5)
     return r
+def cartas():
+    """Entrega las cartas aleatoriamente
+    (None) -> list
+    """
+    a = random.randint(1,100)
+    return a
+def baraja():
+    c = []
+    for i in range(0,7):
+        b = cartas()
+        c.append(b)
+    if duplicados(c):
+        baraja()
+    else:
+        return c
+def duplicados(l):
+    """Determina si hay valores duplicados en la lista
+    (list)-> bool
+    """
+    i = 0
+    while i < len(l):
+        j = i + 1
+        while j < len(l):
+            if l[i] == l[j]:
+                return True
+            j = j + 1
+        i = i + 1
+    return False
+def ordasc(aa):
+    for i in range(len(aa) - 1):
+        if aa[i] > aa[i + 1]:
+            return False
+    return True
 def opciondado(g,m,bb):
     """Direcciona a la accion segun numero de dado
     (int, list) -> 
@@ -12,87 +53,45 @@ def opciondado(g,m,bb):
     if g == 1:
         if m[0]:
             print("Bloqueada")
-            pass
+            return bb, m
         else:
-            return izquierda(bb)
+            return uno(bb), m
     elif g == 2:
         if m[3]:
             print("Bloqueada")
-            pass
+            return bb, m
         else:
-            return mitad(bb)
+            return dos(bb), m
     elif g == 3:
         if m[6]:
             print("Bloqueada")
-            pass
+            return bb, m
         else:
-            return derecha(bb)
+            return tres(bb), m
     elif g == 4:
-        return cuatro(bb)
+        return bb, cuatro(m)
     elif g == 5:
-        return cinco(bb)
-
-def azar():
-    """genera un numero al azar
-    (None)-> int
+        return cinco(bb, m)
+def uno(a):
+    """Ejecuta la accion destinada a la opcion uno dada por el dado
+    (list) -> list
     """
-    s=random.randint(1,100)
-    return s
-    
-def baraja():
-   
-    """entrega 7 cartas al azar
-    (None)->list
-    """
-    lista=[]
-    for i in range(0,7):
-        lista.append(azar())
-      
-    return lista
-
-def ordasc(aa):
-    for i in range(0, len(aa) - 1):
-        if aa[i] > aa[i + 1]:
-            return False
-    return True
-
-def duplicados(w):
-    """determina si hay valores duplicados en la lista
-    (list)-> bool
-    """
-    i = 0
-    while i < len(w):
-        j = i + 1
-        while j < len(w):
-            if w[i] == w[j]:
-                return True
-            j = j + 1
-        i = i + 1
-    return False
-
-
-def izquierda(a):
-    """cambia la primera carta a la izquiera por una nueva al azar
-    (List)->list
-    """
-    for i in range(0,7):
-        a[0]= azar()
+    for i in range (0,7):
+        a[0] = cartas()
     return a
-
-def mitad(q):
-    """cambia la carta de la mitad por una nueva al azar
-    (List)->list
+def dos(q):
+    """Ejecuta la accion destinada a la opcion dos dada por el dado
+    (list) -> list
     """
     for i in range(0,7):
-        q[3]=azar()
+        q[3] = cartas()
     return q
-
-def derecha(n):
-    """funcion que cambia la ultima carta a la derecha por una nueva al azar
-    (List)->list
+def tres(n):
+    """Ejecuta la accion destinada a la opcion tres dada por el dado
+    (list) -> list
     """
     for i in range(0,7):
-        n[6]=azar()
+        n[6] = cartas()
     return n
 def cuatro(h):
     """Ejecuta la accion destinada a la opcion ciuatro dada por el dado
@@ -100,7 +99,8 @@ def cuatro(h):
     """
     a = int(input("Ingrese el valor de la posicion de la carta"))
     h[a] = True
-def cinco(v):
+    return h
+def cinco(v, r):
     """Ejecuta la accion destinada a la opcion cinco dada por el dado
     (list) ->
     """
@@ -114,20 +114,20 @@ def cinco(v):
         u = int(input("Digite el numero de la posicion menor"))
         if v[u] or v[u+1]:
             print("Bloqueada")
-            pass
+            return v, r
         else:
-            intercont(v)
+            return intercont(v), r
     elif o == 2:
         p = int(input("Digite el numero de la posicion de la mitad"))
         if v[p-1] or v[p+1]:
             print("Bloqueada")
-            pass
+            return v, r
         else:
-            interinter(v)
+            return interinter(v), r
     elif o == 3:
-        rotder(v)
+        return rotder(v), r
     elif o == 4:
-        rotizq(v)
+        return rotizq(v), r
 def intercont(z):
     """Ejecuta la accion destinada a la opcion uno por la opcion cinco dada por el dado
     (list) -> list
@@ -158,37 +158,33 @@ def rotizq(w):
     p = w.pop(0)
     w.append(p)
     return w
-
-    
 def main():
-    """funcion principal
-    """
-    t = [False, False, False, False, False, False, False]
-    s=baraja()
-    f=baraja()
-    if duplicados(s)==True:
-        s=baraja()
-    print("La lista de cartas del jugador 1 es",s)
-    if duplicados(f)==True:
-        f=baraja()
-    print("La lista de cartas del jugador 2 es", f)
-    
-    while ordasc(s)== False and ordasc(f)==False:
-        g=input("Jugador 1, presione enter para empezar su turno")
-        print("Jugador 1")
-        x=dado()
-        print("El numero del dado es",x)
-        opciondado(x,t,s)
-        print("La lista actualizada es",s)        
+    t1 = [False, False, False, False, False, False, False]
+    t2 = [False, False, False, False, False, False, False]
+    c1 = baraja()
+    c2 = baraja()
+    bienv()
+    print("Baraja jugador 1")
+    print(c1)
+    print("Baraja jugador 2")
+    print(c2)
+    print("-----------------------------------------")
+    while ordasc(c1) == False and ordasc(c2) == False:
+        z = input("Jugador 1, presione enter para su turno")
+        print("JUGADOR 1")
+        x = dado()
+        print("El numero del dado es", x)
+        c1, t1 = opciondado(x, t1, c1)
+        print(t1)
+        print(c1)
+        w = input("Jugador 2, presione enter para su turno")
+        print("JUGADOR 2")
+        y = dado()
+        print("El numero del dado es", y)
+        c2, t2 = opciondado(y, t2, c2)
+        print(t2)
+        print(c2)
 
-        w=input("Jugador 2, presione enter para su turno")
-        print("Jugador 2") 
-        y=dado()
-        print("El numero del dado es",y)
-        opciondado(y,t,f)
-        print("La lista actualizada es", f)
-                    
-    
     if ordasc(c1) and ordasc(c2):
         print("Empate")
     elif ordasc(c1):
@@ -196,11 +192,3 @@ def main():
     elif ordasc(c2):
         print ("Ganador jugador 2")
 main()
-
-                
-
-
-
-
-
-    
