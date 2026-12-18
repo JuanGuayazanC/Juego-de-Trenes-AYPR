@@ -10,11 +10,12 @@ El problema del segundo tercio de Algoritmos y Programación pedía una versión
 
 ## La propuesta
 
-- **Reparto:** dos manos de siete cartas sin repetidos.
-- **Dado de cinco caras:** cambia la primera, la del medio o la última carta por una nueva, asegura una carta o deja elegir una acción.
+Cada jugador lanza un dado por turno y el resultado decide qué puede hacer con sus cartas. Los turnos se alternan hasta que una mano queda ordenada, y si las dos lo logran en la misma ronda hay empate.
+
+- **Reparto:** dos manos de siete cartas; si una mano sale con cartas repetidas, se vuelve a repartir.
+- **Dado de cinco caras:** cambia la primera, la del medio o la última carta por una nueva, asegura una carta o deja elegir una acción libre.
 - **Acciones libres:** intercambiar dos cartas contiguas, intercambiar dos cartas separadas por una, o rotar la mano a la derecha o a la izquierda.
-- **Cartas aseguradas:** cada jugador lleva las suyas, y una carta asegurada no se puede cambiar.
-- **Turnos:** se alternan hasta que una mano queda ordenada; si las dos lo logran en la misma ronda, hay empate.
+- **Cartas aseguradas:** cada jugador lleva las suyas, y los cambios del dado no tocan una carta asegurada.
 
 ## Tecnologías
 
@@ -23,10 +24,12 @@ El problema del segundo tercio de Algoritmos y Programación pedía una versión
 ## Estructura del proyecto
 
 ```
-Juego-de-Trenes-AYPR/
-├── src/
-│   └── juego_de_trenes.py   ← reglas, turnos y partida
-└── LICENSE
+📦 Juego-de-Trenes-AYPR
+ ┣ 📂 src/
+ ┃ ┗ 📜 juego_de_trenes.py   # Reglas, turnos y partida
+ ┣ ⚙️ .gitignore             # Archivos que git ignora
+ ┣ 📄 LICENSE                # Licencia MIT
+ ┗ 📄 README.md              # Este archivo
 ```
 
 El historial muestra las dos versiones: la primera, con una sola lista de cartas aseguradas, y la entregada, que separa las de cada jugador y agrega la bienvenida.
@@ -34,6 +37,8 @@ El historial muestra las dos versiones: la primera, con una sola lista de cartas
 ## Requisitos
 
 - Python 3, sin dependencias externas.
+
+Probado con Python 3.14 en Windows 11, el 2026-12-18.
 
 ## Ejecución
 
@@ -45,15 +50,37 @@ python src/juego_de_trenes.py
 
 ## Cómo se usa
 
-Cada jugador presiona Enter para lanzar el dado. Si el dado pide asegurar una carta o elegir una acción, el programa pide la posición o la opción por consola.
+Cada jugador presiona Enter para lanzar el dado. Si el dado pide asegurar una carta o elegir una acción, el programa pide la posición o la opción por consola. Inicio de una partida, con el primer turno del jugador 1:
+
+```text
+Bienvenido al JUEGO DE TRNES
+REGLAS
+1. Cambiar primera carta (izquierda) por una nueva al azar
+2. Cambiar carta de la mitad por una nueva al azar
+3. Cambiar última carta (derecha) por una nueva al azar
+4. Asegurar una carta
+Baraja jugador 1
+[50, 98, 54, 6, 34, 66, 63]
+Baraja jugador 2
+[52, 39, 62, 46, 75, 28, 65]
+-----------------------------------------
+Jugador 1, presione enter para su turnoJUGADOR 1
+El numero del dado es 2
+[False, False, False, False, False, False, False]
+[50, 98, 54, 69, 34, 66, 63]
+```
+
+Las cartas y el dado cambian en cada partida. La primera lista del turno muestra las cartas aseguradas y la segunda, la mano después de la jugada.
 
 ## Pruebas
 
-El repositorio no incluye pruebas unitarias.
+Este repositorio no tiene pruebas automatizadas.
 
 ## Estado y limitaciones conocidas
 
-- Las acciones libres de intercambio fallan: `intercont` usa una posición que no recibe y la opción 2 llama a `interinter`, que no existe (la función se llama `cinterinter`). Las rotaciones sí funcionan.
+- Cuando una mano sale con cartas repetidas, `baraja` la vuelve a repartir pero no devuelve la nueva, así que el jugador queda sin cartas y la partida termina con `TypeError`. En 40 partidas de prueba pasó en 10.
+- Los dos intercambios de las acciones libres siempre responden «Bloqueada», porque revisan las cartas en vez de las cartas aseguradas. Si pasaran ese control, también fallarían: `intercont` usa una posición que no recibe y la opción 2 llama a `interinter`, que no existe (la función se llama `cinterinter`).
+- Las rotaciones funcionan, pero también mueven las cartas aseguradas.
 - No valida las posiciones ni las opciones que escribe el jugador.
 
 ## Autores
