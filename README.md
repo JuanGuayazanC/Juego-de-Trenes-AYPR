@@ -1,128 +1,77 @@
-# 📌 Juego de Trenes
+# Juego de Trenes
 
-> ⚠️ Estado: ***EN DESARROLLO*** Versión académica
+> ⚠️ Estado: ***FINALIZADO*** Versión académica
 
-Implementación del juego de mesa “Juego de Trenes”, donde dos jugadores compiten por ordenar sus cartas de forma ascendente aplicando reglas aleatorias y estratégicas mediante lanzamientos de dado. 
+Juego de mesa en Python para dos jugadores que compiten por ordenar siete cartas con lanzamientos de un dado.
 
----
+## El problema
 
-## 👥 Autores
+El problema del segundo tercio de Algoritmos y Programación pedía una versión del juego de mesa «Juego de Trenes»: cada jugador recibe siete cartas al azar entre 1 y 100, y gana el primero que las deje en orden ascendente. Había que resolverlo con subprogramas, parámetros y retornos, y arreglos.
 
-CLAUDIA PATRICIA CASTAÑEDA BERMUDEZ  
-- LAURA VALENTINA TORRES CÁRDENAS  
-- [JUAN SEBASTIÁN GUAYAZÁN CLAVIJO](https://github.com/JuanGuayazanC)  
+## La propuesta
 
-Algoritmos y Programación (AYPR-62 LEC y AYPR-6201 LAB)  
-Decanatura Ingeniería de Sistemas (ISIS) → Centro de Estudios de Fundamentos de Computación  
-Ingeniería de Sistemas y Matemáticas  
-Escuela Colombiana de Ingeniería Julio Garavito  
-2023-2  
+- **Reparto:** dos manos de siete cartas sin repetidos.
+- **Dado de cinco caras:** cambia la primera, la del medio o la última carta por una nueva, asegura una carta o deja elegir una acción.
+- **Acciones libres:** intercambiar dos cartas contiguas, intercambiar dos cartas separadas por una, o rotar la mano a la derecha o a la izquierda.
+- **Cartas aseguradas:** cada jugador lleva las suyas, y una carta asegurada no se puede cambiar.
+- **Turnos:** se alternan hasta que una mano queda ordenada; si las dos lo logran en la misma ronda, hay empate.
 
----
-
-## 🧠 Índice
-
-* 📌 [Nombre del Proyecto](#-juego-de-trenes)
-* 🚀 [Características](#-características)
-* ⚙️ [Tecnologías](#️-tecnologías)
-* 📦 [Instalación](#-instalación)
-* ▶️ [Uso](#️-uso)
-* 🧪 [Pruebas](#-pruebas)
-* 📁 [Estructura del Proyecto](#-estructura-del-proyecto)
-* 📌 [TODOs / Funcionalidades Futuras](#-todos--funcionalidades-futuras)
-* 👥 [Autores](#-autores)
-* 📄 [Licencia](#-licencia)
-
----
-
-## 🚀 Características
-
-* ✅ Juego interactivo para dos jugadores
-* ✅ Simulación de lanzamientos de dado con diferentes acciones
-* ✅ Mecanismos de aseguramiento de cartas
-* ✅ Operaciones de ordenamiento mediante movimientos válidos
-* ✅ Validación de victoria automática
-* ✅ Implementación enfocada en conceptos fundamentales de algoritmos y estructuras.
-
----
-
-## ⚙️ Tecnologías
+## Tecnologías
 
 ![Python](https://img.shields.io/badge/Python-3776AB?style=flat-square&logo=python&logoColor=white)
 
-* Lenguaje: `Python`
-* Herramientas: `IDLE`
-* Dependencias: No requiere librerías externas
+## Estructura del proyecto
 
----
-
-## 📦 Instalación y Requisitos
-
-### Clonar el repositorio
-
-```bash
-git clone https://github.com/JuanGuayazanC/Juego-de-Trenes-AYPR
+```
+Juego-de-Trenes-AYPR/
+├── src/
+│   └── juego_de_trenes.py   ← reglas, turnos y partida
+└── LICENSE
 ```
 
-### Requisitos
+El historial muestra las dos versiones: la primera, con una sola lista de cartas aseguradas, y la entregada, que separa las de cada jugador y agrega la bienvenida.
 
-* Python 3.8 o superior
-* Editor de texto o IDE compatible
+## Requisitos
 
-### Instalación
+- Python 3, sin dependencias externas.
 
-1. Descargar o clonar el repositorio
-2. Ejecutar `main.py` o el archivo principal desde un IDE o terminal
-
----
-
-## ▶️ Uso
- 
-
-> \[!NOTE]
-> Se simula el turno de cada jugador por medio del lanzamiento de un dado virtual                                 
-> Cada resultado del dado desencadena una acción automática o una elección estratégica
-
-> \[!WARNING]
-> Se generan dos manos de 7 cartas aleatorias                                  
-> El primer jugador en ordenar su mano de forma ascendente gana
----
-
-## 🧪 Pruebas
-
-Se recomienda verificar el comportamiento manual del juego siguiendo secuencias de movimientos y evaluando la lógica de aseguramiento, intercambios y rotaciones.
-
----
-
-## 📁 Estructura del Proyecto
+## Ejecución
 
 ```bash
-📦 Juego-de-Trenes-AYPR
- ┗ 📜 trenes.py
+git clone https://github.com/JuanGuayazanC/Juego-de-Trenes-AYPR.git
+cd Juego-de-Trenes-AYPR
+python src/juego_de_trenes.py
 ```
 
----
+## Cómo se usa
 
-## 📌 TODOs / Funcionalidades Futuras
+Cada jugador presiona Enter para lanzar el dado. Si el dado pide asegurar una carta o elegir una acción, el programa pide la posición o la opción por consola.
 
-* [ ] Implementar versión con interfaz gráfica
-* [ ] Añadir modo de juego contra la máquina
-* [ ] Agregar sistema de puntuación
+## Pruebas
 
----
+El repositorio no incluye pruebas unitarias.
 
-## 📊 Estadísticas del Repositorio
+## Estado y limitaciones conocidas
 
-![Lenguaje principal](https://img.shields.io/github/languages/top/JuanGuayazanC/Juego-de-Trenes-AYPR?style=flat-square)
-![Tamaño del repositorio](https://img.shields.io/github/repo-size/JuanGuayazanC/Juego-de-Trenes-AYPR?style=flat-square)
-![Stars](https://img.shields.io/github/stars/JuanGuayazanC/Juego-de-Trenes-AYPR?style=flat-square)
-![Forks](https://img.shields.io/github/forks/JuanGuayazanC/Juego-de-Trenes-AYPR?style=flat-square)
-![Issues abiertas](https://img.shields.io/github/issues/JuanGuayazanC/Juego-de-Trenes-AYPR?style=flat-square)
+- Las acciones libres de intercambio fallan: `intercont` usa una posición que no recibe y la opción 2 llama a `interinter`, que no existe (la función se llama `cinterinter`). Las rotaciones sí funcionan.
+- No valida las posiciones ni las opciones que escribe el jugador.
 
----
+## Autores
 
-## 📄 Licencia
+CLAUDIA PATRICIA CASTAÑEDA BERMÚDEZ  
+* [JUAN SEBASTIÁN GUAYAZÁN CLAVIJO](https://github.com/JuanGuayazanC)
+* LAURA VALENTINA TORRES CÁRDENAS
 
-Este proyecto está licenciado bajo propósitos académicos y educativos. Puedes consultar el archivo [LICENSE](./LICENSE) para más información.
+Algoritmos y Programación (AYPR-62 LEC y AYPR-6201 LAB)  
+Decanatura de Ingeniería de Sistemas (ISIS) → Centro de Estudios de Fundamentos de Computación  
+Ingeniería de Sistemas y Matemáticas  
+Escuela Colombiana de Ingeniería Julio Garavito  
+2023-2, segundo tercio
 
----
+## Estadísticas del repositorio
+
+![Tamaño del código](https://img.shields.io/github/languages/code-size/JuanGuayazanC/Juego-de-Trenes-AYPR?style=flat-square&label=tama%C3%B1o%20del%20c%C3%B3digo)
+
+## Licencia
+
+El código se distribuye bajo la licencia MIT. Ver [LICENSE](LICENSE).
